@@ -3,8 +3,8 @@ import { Reveal } from "@/components/site/reveal"
 const STATS = [
   { value: "200K+", label: "Monthly views" },
   { value: "10K", label: "Weekly interactions" },
-  { value: "21+", label: "Brand deals" },
-  { value: "6.8K", label: "Followers" },
+  { value: "24+", label: "Brand deals" },
+  { value: "10.2K", label: "Followers" },
 ]
 
 export function Stats() {

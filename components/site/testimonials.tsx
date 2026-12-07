@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/site/reveal"
 
-const TESTIMONIALS = [
+export const TESTIMONIALS = [
   {
     quote:
       "Working with Mony was a seamless experience. He delivered high-quality video content tailored to our needs for APOB and was great to communicate with throughout the process. Highly recommended!",

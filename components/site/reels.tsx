@@ -4,23 +4,26 @@ import * as React from "react"
 import { Play, X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+
 import { Reveal } from "@/components/site/reveal"
 import { BrandLabel } from "@/components/site/brand-label"
 import type { BrandKey } from "@/lib/brands"
 import { clipMeta, moreReels, poster, video } from "@/lib/showcase"
 
+/** A clip in a small black phone frame (like the old Canva portfolio).
+    Hover plays it muted; tap opens it full screen with sound. */
 function VideoTile({
   id,
   brand,
   meta,
+  wide = false,
   onOpen,
-  className,
 }: {
   id: string
   brand: BrandKey
   meta: string
+  wide?: boolean
   onOpen: () => void
-  className?: string
 }) {
   const ref = React.useRef<HTMLVideoElement>(null)
 
@@ -38,32 +41,36 @@ function VideoTile({
       onClick={onOpen}
       onMouseEnter={play}
       onMouseLeave={stop}
-      className={cn(
-        "group relative block aspect-[9/16] w-full overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-transform duration-300 ease-out hover:-translate-y-1 hover:ring-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:aspect-auto",
-        className
-      )}
+      className="group block w-full text-left focus-visible:outline-none"
     >
-      <video
-        ref={ref}
-        src={video(id)}
-        poster={poster(id)}
-        muted
-        loop
-        playsInline
-        preload="none"
-        className="h-full w-full object-cover"
-      />
-      <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-black/0 to-black/0" />
-      <span className="pointer-events-none absolute inset-x-0 top-0 p-3 pr-14 text-left">
-        <BrandLabel brand={brand} className="text-sm text-white sm:text-base" />
+      <span className={cn("relative block w-full overflow-hidden", wide ? "aspect-video" : "aspect-[9/16]", " rounded-[18px] border-[4px] border-black bg-neutral-800 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-ring sm:rounded-[24px] sm:border-[6px]")}>
+        <video
+          ref={ref}
+          src={video(id)}
+          poster={poster(id)}
+          muted
+          loop
+          playsInline
+          preload="none"
+          className="h-full w-full object-cover"
+        />
+        {/* notch */}
+        <span hidden={wide} className="pointer-events-none absolute top-1.5 left-1/2 h-1.5 w-1/4 -translate-x-1/2 rounded-full bg-black sm:top-2 sm:h-2" />
+        <span className="pointer-events-none absolute top-1/2 left-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-black shadow-lg transition group-hover:scale-110 group-hover:opacity-0 sm:size-11">
+          <Play className="ml-0.5 size-4 fill-current sm:size-5" />
+        </span>
+      </span>
+      <span className="mt-2 block px-0.5">
+        <BrandLabel
+          brand={brand}
+          className="text-xs text-foreground/85 sm:text-sm"
+          iconClassName="size-5 rounded-[6px] sm:size-6 sm:rounded-[7px]"
+        />
         {meta && (
-          <span className="mt-1 block truncate text-xs text-white/70">
+          <span className="mt-0.5 block truncate text-[11px] text-muted-foreground sm:text-xs">
             {meta}
           </span>
         )}
-      </span>
-      <span className="pointer-events-none absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-black/45 text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
-        <Play className="size-4 fill-current" />
       </span>
     </button>
   )
@@ -94,41 +101,27 @@ export function Reels() {
           More reels
         </h2>
         <p className="mt-3 max-w-lg text-muted-foreground">
-          Three picks up top, the rest in the gallery below. Tap any clip for
-          full screen.
+          Tap any clip to watch it with sound.
         </p>
       </div>
 
-      {/* One grid so phones get an even two-up layout. On larger screens the
-          first row (the three picks) is taller than the rest. */}
-      <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5">
-        {moreReels.map((c, i) => {
-          const pick = i < 3
-          // An odd clip left alone on the last two-up row sits centred.
-          const lone = i === moreReels.length - 1 && moreReels.length % 2 === 1
-          return (
-            <Reveal
-              key={c.id}
-              delay={(i % 3) * 0.05}
-              className={cn(
-                lone &&
-                  "col-span-2 mx-auto w-[calc(50%-0.5rem)] sm:col-span-1 sm:mx-0 sm:w-auto"
-              )}
-            >
-              <VideoTile
-                id={c.id}
-                brand={c.brand}
-                meta={meta(c)}
-                onOpen={() => setOpen(c.id)}
-                className={
-                  pick
-                    ? "sm:h-[clamp(420px,52vw,560px)]"
-                    : "sm:h-[clamp(320px,32vw,420px)]"
-                }
-              />
-            </Reveal>
-          )
-        })}
+      {/* Small phones, all the same size: three to a row on phones, four on bigger screens. */}
+      <div className="mx-auto mt-10 grid max-w-4xl grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 sm:gap-x-7 sm:gap-y-10">
+        {moreReels.map((c, i) => (
+          <Reveal
+            key={c.id}
+            delay={(i % 4) * 0.05}
+            className={cn(c.wide && "col-span-3 self-center")}
+          >
+            <VideoTile
+              wide={c.wide}
+              id={c.id}
+              brand={c.brand}
+              meta={meta(c)}
+              onOpen={() => setOpen(c.id)}
+            />
+          </Reveal>
+        ))}
       </div>
 
       {active && (
@@ -144,7 +137,12 @@ export function Reels() {
             <X className="size-5" />
           </button>
           <div
-            className="flex w-full max-w-[min(94vw,calc(100svh*0.5625))] flex-col"
+            className={cn(
+              "flex w-full flex-col",
+              active.wide
+                ? "max-w-[min(94vw,calc(80svh*1.7778))]"
+                : "max-w-[min(94vw,calc(100svh*0.5625))]"
+            )}
             onClick={(e) => e.stopPropagation()}
           >
             <video

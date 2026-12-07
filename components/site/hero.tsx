@@ -3,7 +3,11 @@ import { Mail } from "lucide-react"
 
 import { Reveal } from "@/components/site/reveal"
 import { InstagramIcon, TikTokIcon } from "@/components/site/icons"
+import { Sparkle, PopLines } from "@/components/site/sparkles"
+import { lilita, script, serif } from "@/components/site/fonts"
+import { cn } from "@/lib/utils"
 import about from "@/public/photos/about.webp"
+import crown from "@/public/photos/crown.webp"
 
 export function Hero() {
   return (
@@ -17,10 +21,25 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.05}>
-            <h1 className="mt-5 font-display text-[2.75rem] leading-[0.95] font-extrabold tracking-tight sm:text-6xl md:text-7xl">
-              Creative
-              <br />
-              <span className="text-accent">Hustler.</span>
+            {/* THE / MONY / YANG lockup with the crown, from the original Canva page */}
+            <h1 aria-label="The Mony Yang" className="relative mt-6 inline-block pt-7 pl-1 text-foreground">
+              <span className={cn(serif.className, "absolute top-0 left-0 text-4xl italic sm:text-5xl")}>
+                THE
+              </span>
+              <span className="relative ml-10 inline-block rounded-full border border-border bg-card px-7 py-1 shadow-[0_6px_0_rgba(0,0,0,0.12)]">
+                <span className={cn(script.className, "text-6xl leading-none sm:text-7xl md:text-8xl")}>
+                  MONY
+                </span>
+                <Image
+                  src={crown}
+                  alt=""
+                  className="absolute -top-9 -right-10 w-20 rotate-[14deg] sm:w-24"
+                  sizes="96px"
+                />
+              </span>
+              <span className={cn(lilita.className, "mt-1 ml-24 block text-5xl leading-none sm:text-6xl md:text-7xl")}>
+                YANG
+              </span>
             </h1>
           </Reveal>
 
@@ -79,6 +98,9 @@ export function Hero() {
                 sizes="(max-width: 768px) 80vw, 320px"
               />
             </div>
+            <PopLines className="top-[-6%] left-[-22%] w-[34%] -rotate-12" />
+            <PopLines className="right-[-20%] bottom-[8%] w-[34%] rotate-[160deg]" delay={-0.2} />
+            <Sparkle className="top-[-18%] right-[-24%] w-[52%]" />
             <div className="absolute -bottom-4 -left-4 rotate-[-4deg] rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-lg">
               ads people actually watch
             </div>
