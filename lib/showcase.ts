@@ -14,19 +14,19 @@ export type Clip = {
   wide?: boolean
 }
 
-// "Top Performers" carousel, in this order (Airalo plays first).
+// "Top Performers" carousel. It loops, so the page opens on MakeUGC in the
+// centre with Enhancv + Journey on its left and Airalo + EquityBee on its right.
 export const topPerformers: Clip[] = [
-  { id: "airalo", brand: "airalo" },
-  { id: "apob", brand: "apob" },
-  { id: "journey-1", brand: "journey" },
-  { id: "enhancv", brand: "enhancv" },
   { id: "makeugc", brand: "makeugc" },
-  { id: "promote", brand: "promote" },
+  { id: "airalo", brand: "airalo" },
   { id: "equitybee-1", brand: "equitybee" },
   { id: "unrot", brand: "unrot" },
   { id: "unidays", brand: "unidays" },
   { id: "klap", brand: "klap" },
   { id: "journey-2", brand: "journey" },
+  { id: "apob", brand: "apob" },
+  { id: "journey-1", brand: "journey" },
+  { id: "enhancv", brand: "enhancv" },
 ]
 
 // "More reels": the first three form the top row, the rest the gallery.
