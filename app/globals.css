@@ -121,3 +121,60 @@
     transparent 10px 20px
   );
 }
+
+/* Classic page animations, rebuilt from the original Canva stickers. */
+
+/* "Pop" dashes: two clusters take turns (0.2s beats), cycling
+   tan -> pink -> yellow -> mint. */
+@keyframes pop-cycle {
+  0% { opacity: 1; fill: #c79a63; }
+  12.4% { opacity: 1; fill: #c79a63; }
+  12.5% { opacity: 0; }
+  24.9% { opacity: 0; }
+  25% { opacity: 1; fill: #e88b8f; }
+  37.4% { opacity: 1; fill: #e88b8f; }
+  37.5% { opacity: 0; }
+  49.9% { opacity: 0; }
+  50% { opacity: 1; fill: #f3e05e; }
+  62.4% { opacity: 1; fill: #f3e05e; }
+  62.5% { opacity: 0; }
+  74.9% { opacity: 0; }
+  75% { opacity: 1; fill: #bfe6d8; }
+  87.4% { opacity: 1; fill: #bfe6d8; }
+  87.5% { opacity: 0; }
+  100% { opacity: 0; }
+}
+.pop-cycle {
+  animation: pop-cycle 1.6s infinite;
+}
+
+/* Sparkle burst: rays pop outward and fade. */
+@keyframes sparkle-burst {
+  0% { opacity: 0; transform: scale(0.35); }
+  20% { opacity: 1; transform: scale(0.7); }
+  55% { opacity: 1; transform: scale(1); }
+  80% { opacity: 0; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+.sparkle-burst {
+  transform-origin: center;
+  animation: sparkle-burst 1.1s ease-out infinite;
+}
+
+/* Brush stroke paints in from the left, holds, repeats. */
+@keyframes brush-wipe {
+  0% { clip-path: inset(0 100% 0 0); }
+  10% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+.brush-wipe {
+  animation: brush-wipe 6.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-cycle,
+  .sparkle-burst,
+  .brush-wipe {
+    animation: none;
+  }
+}

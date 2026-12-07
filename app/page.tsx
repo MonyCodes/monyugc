@@ -1,7 +1,7 @@
 import { Nav } from "@/components/site/nav"
 import { Hero } from "@/components/site/hero"
 import { Stats } from "@/components/site/stats"
-import { TrustedMarquee } from "@/components/site/trusted-marquee"
+import { LogoWall } from "@/components/site/logo-wall"
 import { ProjectsCoverflow } from "@/components/site/projects-coverflow"
 import { Reels } from "@/components/site/reels"
 import { Testimonials } from "@/components/site/testimonials"
@@ -16,7 +16,7 @@ export default function Page() {
       <main>
         <Hero />
         <Stats />
-        <TrustedMarquee />
+        <LogoWall />
         <ProjectsCoverflow />
         <Reels />
         <Testimonials />
